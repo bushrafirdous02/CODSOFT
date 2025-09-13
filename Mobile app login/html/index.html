@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signup/Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+.shake {
+  animation: shake 0.4s ease;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.fade-out {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(20px); }
+}
+
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #007bff;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 999;
+}
+
+.toast.show {
+  opacity: 1;
+}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #c3ecb2, #7ddaff, #f9c5d1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.5s ease;
+    }
+body {
+  height: 100vh;
+  background: url(../bg.png) no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.5s ease;
+}
+    .container {
+      background: radial-gradient(circle, #001d3d, #f05fc7);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      transition: transform 0.3s ease;
+    }
+
+    h2 {
+      text-align: center;
+      font-family: cursive;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      color: #ffff;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: #000;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: cursive;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus {
+      border-color: #fff;
+      outline: none;
+      box-shadow: 0 0 5px rgba(56, 4, 99, 0.3);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #440b68;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #6b1bda;
+    }
+
+    .toggle-text {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #fff;
+    }
+
+    .toggle-text a {
+      color: #6b1bda;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .toggle-text a:hover {
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Signup Form -->
+    <div id="signup-form">
+      <h2>Create Account</h2>
+      <form>
+        <div class="form-group">
+          <label for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Email Address</label>
+          <input type="email" id="signup-email" placeholder="Enter your email" required />
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" placeholder="Create a password" required />
+        </div>
+        <button type="submit" class="btn">Sign Up</button>
+      </form>
+      <div class="toggle-text">
+        Already have an account? <a onclick="toggleForm()">Log in</a>
+      </div>
+    </div>
+
+    <!-- Login Form -->
+    <div id="login-form" class="hidden">
+      <h2>Welcome Back</h2>
+      <form>
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" placeholder="Enter your email" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn">Log In</button>
+      </form>
+      <div class="toggle-text">
+        New here? <a onclick="toggleForm()">Create an account</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleForm() {
+      const signup = document.getElementById('signup-form');
+      const login = document.getElementById('login-form');
+      signup.classList.toggle('hidden');
+      login.classList.toggle('hidden');
+    }
+  </script>
+  
+  <script>
+  // Helper function to validate email format
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  // Signup form validation
+  document.querySelector('#signup-form form').addEventListener('submit', function(e) {
+    e.preventDefault(); // Prevent actual submission
+
+    const name = document.getElementById('signup-name');
+    const email = document.getElementById('signup-email');
+    const password = document.getElementById('signup-password');
+
+    let valid = true;
+
+    // Reset styles
+    [name, email, password].forEach(input => input.style.borderColor = '#ccc');
+
+    if (name.value.trim() === '') {
+      name.style.borderColor = 'red';
+      valid = false;
+    }
+
+    if (!isValidEmail(email.value)) {
+      email.style.borderColor = 'red';
+      valid = false;
+    }
+
+    if (password.value.length < 6) {
+      password.style.borderColor = 'red';
+      valid = false;
+    }
+
+    if (valid) {
+      alert('Signup successful!');
+      // You can redirect or send data to backend here
+    }
+  });
+
+  // Login form validation
+  document.querySelector('#login-form form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById('login-email');
+    const password = document.getElementById('login-password');
+
+    let valid = true;
+
+    [email, password].forEach(input => input.style.borderColor = '#ccc');
+
+    if (!isValidEmail(email.value)) {
+      email.style.borderColor = 'red';
+      valid = false;
+    }
+
+    if (password.value.trim() === '') {
+      password.style.borderColor = 'red';
+      valid = false;
+    }
+
+    if (valid) {
+      alert('Login successful!');
+    }
+  });
+
+  function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function shakeInput(input) {
+  input.classList.add('shake');
+  setTimeout(() => input.classList.remove('shake'), 400);
+}
+
+function showToast(message) {
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.classList.add('show'), 100);
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 300);
+  }, 2500);
+}
+
+document.querySelector('#signup-form form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('signup-name');
+  const email = document.getElementById('signup-email');
+  const password = document.getElementById('signup-password');
+  let valid = true;
+
+  [name, email, password].forEach(input => input.style.borderColor = '#ccc');
+
+  if (name.value.trim() === '') {
+    name.style.borderColor = 'red';
+    shakeInput(name);
+    valid = false;
+  }
+
+  if (!isValidEmail(email.value)) {
+    email.style.borderColor = 'red';
+    shakeInput(email);
+    valid = false;
+  }
+
+  if (password.value.length < 6) {
+    password.style.borderColor = 'red';
+    shakeInput(password);
+    valid = false;
+  }
+
+  if (valid) {
+    showToast('Signup successful!');
+  }
+});
+
+document.querySelector('#login-form form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const email = document.getElementById('login-email');
+  const password = document.getElementById('login-password');
+  let valid = true;
+
+  [email, password].forEach(input => input.style.borderColor = '#ccc');
+
+  if (!isValidEmail(email.value)) {
+    email.style.borderColor = 'red';
+    shakeInput(email);
+    valid = false;
+  }
+
+  if (password.value.trim() === '') {
+    password.style.borderColor = 'red';
+    shakeInput(password);
+    valid = false;
+  }
+
+  if (valid) {
+    showToast('Login successful!');
+  }
+});
+
+function toggleForm() {
+  const signup = document.getElementById('signup-form');
+  const login = document.getElementById('login-form');
+
+  signup.classList.add('fade-out');
+  login.classList.add('fade-out');
+
+  setTimeout(() => {
+    signup.classList.toggle('hidden');
+    login.classList.toggle('hidden');
+    signup.classList.remove('fade-out');
+    login.classList.remove('fade-out');
+    signup.classList.add('fade-in');
+    login.classList.add('fade-in');
+    setTimeout(() => {
+      signup.classList.remove('fade-in');
+      login.classList.remove('fade-in');
+    }, 300);
+  }, 300);
+}
+</script>
+</body>
+</html>
